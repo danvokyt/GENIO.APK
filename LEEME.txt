@@ -1,0 +1,4 @@
+1) Sube TODO el contenido de esta carpeta a un repositorio de GitHub (incluida la carpeta oculta .github).
+2) En el repo: pestaña Actions -> Build APK -> Run workflow (o se ejecuta solo al subir los archivos).
+3) Cuando termine (unos 5 min), entra a esa ejecución y descarga GENIO-apk (viene en un zip con app-debug.apk).
+4) Pasa el APK al cel e instálalo (permite "instalar apps de origen desconocido").
