@@ -15,17 +15,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Instalar dependencias
-        run: npm install
+      - name: Preparar web
+        run: |
+          mkdir www
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png www/
+      - run: npm install
       - name: Crear proyecto Android
         run: |
           npx cap add android
           npx cap sync android
-      - name: Poner el ícono
+      - name: Poner el icono
         run: |
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             for f in ic_launcher ic_launcher_round ic_launcher_foreground; do
-              cp www/icon-192.png android/app/src/main/res/mipmap-$d/$f.png
+              cp icon-192.png android/app/src/main/res/mipmap-$d/$f.png
             done
           done
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
